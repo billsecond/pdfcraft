@@ -2237,6 +2237,9 @@ fn the_pages_panel_tools_act_on_the_selected_pages() {
     h.state_mut().views[0].select_pages(&[0]);
     h.run_steps(2);
     tool(&mut h, "page.delete");
+    // The panel's ask opens the dialog; Delete confirms the deletion.
+    h.get_by_label("Delete").click();
+    h.run_steps(3);
     assert_eq!(h.state().session.get(id).unwrap().info.pages.len(), 2, "page 1 deleted");
     tool(&mut h, "page.insert_blank");
     assert_eq!(h.state().session.get(id).unwrap().info.pages.len(), 3);
@@ -3081,7 +3084,7 @@ fn a_page_whose_content_was_cut_is_named_in_a_notice() {
     h.run_steps(2);
     assert_eq!(h.state().views[0].cut_pages(), [0]);
     assert!(h.state().views[0].page_errors().is_empty(), "a cut page still draws");
-    h.get_by_label_contains("Page 1 holds more content than PdfCraft can read");
+    h.get_by_label_contains("Page 1 holds more content than Patrone PDF can read");
     // Automation counts pages from 1, as the notice does (review on #2113).
     let state = crate::control::ok(&mut h, &client, "ui.state", serde_json::json!({}));
     assert_eq!(state["active"]["cut_pages"], serde_json::json!([1]), "{state}");
