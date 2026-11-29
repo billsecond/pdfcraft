@@ -2802,7 +2802,9 @@ fn the_security_notice_wraps_beside_its_buttons_and_lines_up_with_them() {
         }
     }
     // Wide: one line. Narrower: wrapped. Narrowest: actions stack below the message.
-    for (width, wraps) in [(1700.0, false), (1600.0, true), (1250.0, false), (900.0, false)] {
+    // PatroneOS edition: its interface font sets the message narrower than Inter did, so it wraps
+    // beside the buttons from about 1500 to 1560 px (measured), where Inter wrapped at 1600.
+    for (width, wraps) in [(1700.0, false), (1540.0, true), (1250.0, false), (900.0, false)] {
         let mut h = Harness::builder().with_size(egui::vec2(width, 800.0)).build_eframe(|cc| {
             crate::support::install_runtime(&cc.egui_ctx);
             {
